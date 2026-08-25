@@ -1,46 +1,38 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-heading" });
 
 export const metadata: Metadata = {
-  title: "GSAP Animation Lab",
-  description: "Experimental sandbox for mastering GSAP fundamentals in Next.js",
+  title: "GSAP Interactive Lab | Mindpath Style",
+  description: "Interactive parameter playground for mastering GSAP animations.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-[#FAFAFA] text-zinc-900 font-sans antialiased selection:bg-zinc-900 selection:text-white">
-        <div className="border-b border-zinc-200 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-          <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-semibold text-sm tracking-tight text-zinc-900">
-                GSAP Laboratory
+    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+      <body className="min-h-screen bg-[#F8F9FD] text-slate-900 font-sans antialiased">
+        {/* Mindpath Clean Nav */}
+        <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+          <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-sm">
+                <span className="text-white font-bold text-xs tracking-wider">GS</span>
+              </div>
+              <span className="font-heading font-bold text-slate-900 text-base tracking-tight">
+                GSAP Studio
               </span>
-              <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-600 border border-zinc-200">
-                v3.x
+              <span className="text-[11px] font-semibold tracking-wide uppercase px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                Interactive Lab
               </span>
             </div>
-            <div className="text-xs font-mono text-zinc-500">
-              Interactive Workspace
+            <div className="text-xs font-medium text-slate-500">
+              Videos 1 & 2 Concepts
             </div>
           </div>
-        </div>
+        </header>
 
         <main className="max-w-6xl mx-auto px-6 py-10">
           {children}

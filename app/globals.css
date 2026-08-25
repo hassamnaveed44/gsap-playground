@@ -2,17 +2,19 @@
 
 @layer base {
   :root {
-    --background: #fcfcfc;
-    --foreground: #09090b;
-    --muted: #71717a;
-    --border: #e4e4e7;
-    --card: #ffffff;
+    --bg-main: #F8F9FD;
+    --card-bg: #FFFFFF;
+    --brand-primary: #4F46E5;
+    --brand-accent: #812EFB;
+    --text-primary: #0F172A;
+    --text-secondary: #64748B;
+    --border-light: #E2E8F0;
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: var(--bg-main);
+    color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
