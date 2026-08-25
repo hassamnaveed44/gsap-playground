@@ -104,10 +104,10 @@ export function TimelineLab() {
   return (
     <div
       ref={containerRef}
-      className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm"
+      className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-6 shadow-sm w-full"
     >
       {/* Header */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
           <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100">
             3. Timeline Synchronization
@@ -120,23 +120,23 @@ export function TimelineLab() {
 
         <button
           onClick={() => handleAction("restart")}
-          className="px-3 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 transition-all"
+          className="self-start sm:self-auto px-3 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 transition-all"
         >
           Restart
         </button>
       </div>
 
       {/* Stage */}
-      <div className="h-32 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-around px-6 mb-4">
-        <div className="step-1 w-12 h-12 rounded-xl bg-indigo-600 text-white text-xs font-mono flex items-center justify-center font-bold shadow">
+      <div className="h-32 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-around px-4 sm:px-6 mb-4 overflow-hidden">
+        <div className="step-1 w-10 sm:w-12 h-10 sm:h-12 rounded-xl bg-indigo-600 text-white text-xs font-mono flex items-center justify-center font-bold shadow">
           1
         </div>
 
-        <div className="step-2 w-12 h-12 rounded-xl bg-slate-800 text-white text-xs font-mono flex items-center justify-center font-bold shadow">
+        <div className="step-2 w-10 sm:w-12 h-10 sm:h-12 rounded-xl bg-slate-800 text-white text-xs font-mono flex items-center justify-center font-bold shadow">
           2
         </div>
 
-        <div className="step-3 w-12 h-12 rounded-xl bg-emerald-600 text-white text-xs font-mono flex items-center justify-center font-bold shadow">
+        <div className="step-3 w-10 sm:w-12 h-10 sm:h-12 rounded-xl bg-emerald-600 text-white text-xs font-mono flex items-center justify-center font-bold shadow">
           3
         </div>
       </div>
@@ -147,7 +147,7 @@ export function TimelineLab() {
           Step 2 Position Parameter
         </label>
 
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {(
             [
               "default",
@@ -188,31 +188,31 @@ export function TimelineLab() {
           Timeline Controls
         </label>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
           <button
             onClick={() => handleAction("play")}
-            className="px-3 py-1.5 bg-emerald-600 text-white text-xs font-semibold rounded-lg hover:bg-emerald-700 transition-all"
+            className="px-3 py-1.5 bg-emerald-600 text-white text-xs font-semibold rounded-lg hover:bg-emerald-700 transition-all text-center"
           >
             Play
           </button>
 
           <button
             onClick={() => handleAction("pause")}
-            className="px-3 py-1.5 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50 transition-all"
+            className="px-3 py-1.5 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50 transition-all text-center"
           >
             Pause
           </button>
 
           <button
             onClick={() => handleAction("reverse")}
-            className="px-3 py-1.5 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50 transition-all"
+            className="px-3 py-1.5 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50 transition-all text-center"
           >
             Reverse
           </button>
 
           <button
             onClick={() => handleAction("restart")}
-            className="px-3 py-1.5 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50 transition-all"
+            className="px-3 py-1.5 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50 transition-all text-center"
           >
             Restart
           </button>
@@ -222,10 +222,10 @@ export function TimelineLab() {
       {/* Label Controls */}
       <div>
         <label className="block text-xs font-semibold text-slate-600 mb-2">
-          Timeline Label: <span className="font-mono">`quot;`middle`quot;`</span>
+          Timeline Label: <span className="font-mono">&quot;middle&quot;</span>
         </label>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <button
             onClick={() => handleAction("seekMiddle")}
             className="flex-1 px-3 py-2 bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-semibold rounded-lg hover:bg-indigo-100 transition-all"

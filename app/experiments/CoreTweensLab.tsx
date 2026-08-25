@@ -10,7 +10,6 @@ type PositionMode = "x" | "xPercent";
 export function CoreTweensLab() {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Core tween controls
   const [mode, setMode] = useState<TweenMode>("to");
   const [positionMode, setPositionMode] = useState<PositionMode>("x");
 
@@ -23,9 +22,7 @@ export function CoreTweensLab() {
   const [duration, setDuration] = useState<number>(0.8);
   const [ease, setEase] = useState<string>("power2.out");
 
-  // New GSAP properties
-  const [transformOrigin, setTransformOrigin] =
-    useState<string>("50% 50%");
+  const [transformOrigin, setTransformOrigin] = useState<string>("50% 50%");
 
   const [repeat, setRepeat] = useState<number>(0);
   const [yoyo, setYoyo] = useState<boolean>(false);
@@ -36,10 +33,8 @@ export function CoreTweensLab() {
   });
 
   const runExperiment = contextSafe(() => {
-    // Kill previous animation
     gsap.killTweensOf(".target-box");
 
-    // Reset baseline
     gsap.set(".target-box", {
       x: 0,
       xPercent: 0,
@@ -52,13 +47,9 @@ export function CoreTweensLab() {
       transformOrigin: "50% 50%",
     });
 
-    // Position property
     const positionProps =
-      positionMode === "x"
-        ? { x: xOffset }
-        : { xPercent };
+      positionMode === "x" ? { x: xOffset } : { xPercent };
 
-    // Shared animation properties
     const animationProps = {
       rotation,
       scale,
@@ -123,7 +114,7 @@ export function CoreTweensLab() {
   return (
     <div
       ref={containerRef}
-      className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between"
+      className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm flex flex-col justify-between h-full w-full"
     >
       <div>
         {/* Header */}
@@ -134,14 +125,14 @@ export function CoreTweensLab() {
 
           <button
             onClick={runExperiment}
-            className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold rounded-lg shadow-sm transition-all"
+            className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold rounded-lg shadow-sm transition-all"
           >
             Run {mode}()
           </button>
         </div>
 
         {/* Stage */}
-        <div className="h-32 bg-slate-50 border border-slate-100 rounded-xl flex items-center px-10 mb-4 overflow-hidden">
+        <div className="h-32 bg-slate-50/80 border border-slate-100 rounded-xl flex items-center px-6 sm:px-10 mb-4 overflow-hidden">
           <div className="target-box w-12 h-12 rounded-xl bg-indigo-600 text-white font-medium text-xs flex items-center justify-center shadow-md">
             Box
           </div>
@@ -153,14 +144,14 @@ export function CoreTweensLab() {
             Select Method
           </label>
 
-          <div className="grid grid-cols-4 gap-1.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
             {(["to", "from", "fromTo", "set"] as const).map((m) => (
               <button
                 key={m}
                 onClick={() => setMode(m)}
                 className={`py-1.5 rounded-lg border text-xs font-mono font-medium transition-all ${
                   mode === m
-                    ? "bg-indigo-600 text-white border-indigo-600"
+                    ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
                     : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                 }`}
               >
@@ -179,10 +170,10 @@ export function CoreTweensLab() {
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => setPositionMode("x")}
-              className={`py-2 rounded-lg border text-xs font-mono ${
+              className={`py-2 rounded-lg border text-xs font-mono transition-all ${
                 positionMode === "x"
-                  ? "bg-indigo-600 text-white border-indigo-600"
-                  : "bg-white text-slate-600 border-slate-200"
+                  ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
               }`}
             >
               x (pixels)
@@ -190,10 +181,10 @@ export function CoreTweensLab() {
 
             <button
               onClick={() => setPositionMode("xPercent")}
-              className={`py-2 rounded-lg border text-xs font-mono ${
+              className={`py-2 rounded-lg border text-xs font-mono transition-all ${
                 positionMode === "xPercent"
-                  ? "bg-indigo-600 text-white border-indigo-600"
-                  : "bg-white text-slate-600 border-slate-200"
+                  ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
               }`}
             >
               xPercent (%)
@@ -204,7 +195,7 @@ export function CoreTweensLab() {
         {/* Position Controls */}
         {positionMode === "x" ? (
           <div className="mb-4">
-            <div className="flex justify-between text-slate-500 mb-1">
+            <div className="flex justify-between text-xs text-slate-500 mb-1">
               <span>x: {xOffset}px</span>
             </div>
 
@@ -219,7 +210,7 @@ export function CoreTweensLab() {
           </div>
         ) : (
           <div className="mb-4">
-            <div className="flex justify-between text-slate-500 mb-1">
+            <div className="flex justify-between text-xs text-slate-500 mb-1">
               <span>xPercent: {xPercent}%</span>
             </div>
 
@@ -235,9 +226,9 @@ export function CoreTweensLab() {
         )}
 
         {/* Rotation + Scale */}
-        <div className="grid grid-cols-2 gap-3 mb-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
           <div>
-            <div className="flex justify-between text-slate-500 mb-1">
+            <div className="flex justify-between text-xs text-slate-500 mb-1">
               <span>rotation: {rotation}°</span>
             </div>
 
@@ -252,7 +243,7 @@ export function CoreTweensLab() {
           </div>
 
           <div>
-            <div className="flex justify-between text-slate-500 mb-1">
+            <div className="flex justify-between text-xs text-slate-500 mb-1">
               <span>scale: {scale}</span>
             </div>
 
@@ -270,7 +261,7 @@ export function CoreTweensLab() {
 
         {/* Transform Origin */}
         <div className="mb-4">
-          <label className="block text-slate-500 mb-1">
+          <label className="block text-xs font-medium text-slate-500 mb-1">
             Transform Origin
           </label>
 
@@ -288,9 +279,9 @@ export function CoreTweensLab() {
         </div>
 
         {/* Repeat Controls */}
-        <div className="grid grid-cols-2 gap-3 mb-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
           <div>
-            <label className="block text-slate-500 mb-1">
+            <label className="block text-xs font-medium text-slate-500 mb-1">
               Repeat
             </label>
 
@@ -307,15 +298,13 @@ export function CoreTweensLab() {
           </div>
 
           <div>
-            <label className="block text-slate-500 mb-1">
+            <label className="block text-xs font-medium text-slate-500 mb-1">
               Repeat Delay
             </label>
 
             <select
               value={repeatDelay}
-              onChange={(e) =>
-                setRepeatDelay(Number(e.target.value))
-              }
+              onChange={(e) => setRepeatDelay(Number(e.target.value))}
               className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs"
             >
               <option value={0}>0s</option>
@@ -334,15 +323,12 @@ export function CoreTweensLab() {
             onChange={(e) => setYoyo(e.target.checked)}
             className="accent-indigo-600"
           />
-
-          <span>
-            yoyo — reverse after each repeat
-          </span>
+          <span>yoyo — reverse after each repeat</span>
         </label>
 
         {/* Duration */}
         <div className="mb-4">
-          <div className="flex justify-between text-slate-500 mb-1">
+          <div className="flex justify-between text-xs text-slate-500 mb-1">
             <span>duration: {duration}s</span>
           </div>
 
@@ -359,7 +345,7 @@ export function CoreTweensLab() {
 
         {/* Ease */}
         <div>
-          <label className="block text-slate-500 mb-1">
+          <label className="block text-xs font-medium text-slate-500 mb-1">
             Ease Function
           </label>
 
@@ -369,21 +355,11 @@ export function CoreTweensLab() {
             className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-indigo-500"
           >
             <option value="none">none (linear)</option>
-            <option value="power1.out">
-              power1.out (smooth ease-out)
-            </option>
-            <option value="power2.inOut">
-              power2.inOut (standard curve)
-            </option>
-            <option value="back.out(1.7)">
-              back.out(1.7) (spring overshoot)
-            </option>
-            <option value="bounce.out">
-              bounce.out (physical bounce)
-            </option>
-            <option value="elastic.out(1, 0.3)">
-              elastic.out (rubber band)
-            </option>
+            <option value="power1.out">power1.out (smooth ease-out)</option>
+            <option value="power2.inOut">power2.inOut (standard curve)</option>
+            <option value="back.out(1.7)">back.out(1.7) (spring overshoot)</option>
+            <option value="bounce.out">bounce.out (physical bounce)</option>
+            <option value="elastic.out(1, 0.3)">elastic.out (rubber band)</option>
           </select>
         </div>
       </div>
