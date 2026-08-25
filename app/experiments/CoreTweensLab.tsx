@@ -116,35 +116,34 @@ export function CoreTweensLab() {
       ref={containerRef}
       className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm flex flex-col justify-between h-full w-full"
     >
-      <div>
+      <div className="space-y-4">
         {/* Header */}
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-100 font-mono">
-            gsap.{mode}()
+            1. gsap.{mode}() Core Engine
           </span>
 
           <button
             onClick={runExperiment}
             className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold rounded-lg shadow-sm transition-all"
           >
-            Run {mode}()
+            Run .{mode}()
           </button>
         </div>
 
         {/* Stage */}
-        <div className="h-32 bg-slate-50/80 border border-slate-100 rounded-xl flex items-center px-6 sm:px-10 mb-4 overflow-hidden">
-          <div className="target-box w-12 h-12 rounded-xl bg-indigo-600 text-white font-medium text-xs flex items-center justify-center shadow-md">
+        <div className="h-28 bg-slate-50 border border-slate-100 rounded-xl flex items-center px-6 sm:px-10 overflow-hidden">
+          <div className="target-box w-11 h-11 rounded-xl bg-indigo-600 text-white font-medium text-xs flex items-center justify-center shadow-md">
             Box
           </div>
         </div>
 
-        {/* Tween Method */}
-        <div className="mb-4">
+        {/* Method Picker */}
+        <div>
           <label className="block text-xs font-medium text-slate-500 mb-1.5">
-            Select Method
+            Tween Method
           </label>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <div className="grid grid-cols-4 gap-1.5">
             {(["to", "from", "fromTo", "set"] as const).map((m) => (
               <button
                 key={m}
@@ -161,207 +160,161 @@ export function CoreTweensLab() {
           </div>
         </div>
 
-        {/* Position Mode */}
-        <div className="mb-4">
-          <label className="block text-xs font-medium text-slate-500 mb-1.5">
-            Position Property
-          </label>
+        {/* Grid Controls Group A */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {/* Position Mode & Range */}
+          <div className="p-3 bg-slate-50/70 border border-slate-100 rounded-xl space-y-2">
+            <div className="flex items-center justify-between">
+              <label className="text-[11px] font-semibold text-slate-700">Position Property</label>
+              <span className="text-[10px] font-mono text-indigo-600">
+                {positionMode === "x" ? `${xOffset}px` : `${xPercent}%`}
+              </span>
+            </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              onClick={() => setPositionMode("x")}
-              className={`py-2 rounded-lg border text-xs font-mono transition-all ${
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                onClick={() => setPositionMode("x")}
+                className={`py-1 rounded text-[11px] font-mono ${
+                  positionMode === "x"
+                    ? "bg-indigo-600 text-white"
+                    : "bg-white text-slate-600 border border-slate-200"
+                }`}
+              >
+                x (px)
+              </button>
+              <button
+                onClick={() => setPositionMode("xPercent")}
+                className={`py-1 rounded text-[11px] font-mono ${
+                  positionMode === "xPercent"
+                    ? "bg-indigo-600 text-white"
+                    : "bg-white text-slate-600 border border-slate-200"
+                }`}
+              >
+                xPercent (%)
+              </button>
+            </div>
+
+            <input
+              type="range"
+              min={positionMode === "x" ? "0" : "-200"}
+              max={positionMode === "x" ? "220" : "200"}
+              value={positionMode === "x" ? xOffset : xPercent}
+              onChange={(e) =>
                 positionMode === "x"
-                  ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-              }`}
-            >
-              x (pixels)
-            </button>
-
-            <button
-              onClick={() => setPositionMode("xPercent")}
-              className={`py-2 rounded-lg border text-xs font-mono transition-all ${
-                positionMode === "xPercent"
-                  ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-              }`}
-            >
-              xPercent (%)
-            </button>
-          </div>
-        </div>
-
-        {/* Position Controls */}
-        {positionMode === "x" ? (
-          <div className="mb-4">
-            <div className="flex justify-between text-xs text-slate-500 mb-1">
-              <span>x: {xOffset}px</span>
-            </div>
-
-            <input
-              type="range"
-              min="0"
-              max="250"
-              value={xOffset}
-              onChange={(e) => setXOffset(Number(e.target.value))}
-              className="w-full accent-indigo-600"
-            />
-          </div>
-        ) : (
-          <div className="mb-4">
-            <div className="flex justify-between text-xs text-slate-500 mb-1">
-              <span>xPercent: {xPercent}%</span>
-            </div>
-
-            <input
-              type="range"
-              min="-200"
-              max="200"
-              value={xPercent}
-              onChange={(e) => setXPercent(Number(e.target.value))}
-              className="w-full accent-indigo-600"
-            />
-          </div>
-        )}
-
-        {/* Rotation + Scale */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-          <div>
-            <div className="flex justify-between text-xs text-slate-500 mb-1">
-              <span>rotation: {rotation}°</span>
-            </div>
-
-            <input
-              type="range"
-              min="0"
-              max="360"
-              value={rotation}
-              onChange={(e) => setRotation(Number(e.target.value))}
+                  ? setXOffset(Number(e.target.value))
+                  : setXPercent(Number(e.target.value))
+              }
               className="w-full accent-indigo-600"
             />
           </div>
 
-          <div>
-            <div className="flex justify-between text-xs text-slate-500 mb-1">
-              <span>scale: {scale}</span>
+          {/* Duration & Ease */}
+          <div className="p-3 bg-slate-50/70 border border-slate-100 rounded-xl space-y-2">
+            <div className="flex justify-between text-[11px] font-semibold text-slate-700">
+              <span>Duration & Ease</span>
+              <span className="font-mono text-indigo-600">{duration}s</span>
             </div>
-
             <input
               type="range"
-              min="0.5"
-              max="2"
+              min="0.2"
+              max="3"
               step="0.1"
-              value={scale}
-              onChange={(e) => setScale(Number(e.target.value))}
+              value={duration}
+              onChange={(e) => setDuration(Number(e.target.value))}
               className="w-full accent-indigo-600"
             />
-          </div>
-        </div>
-
-        {/* Transform Origin */}
-        <div className="mb-4">
-          <label className="block text-xs font-medium text-slate-500 mb-1">
-            Transform Origin
-          </label>
-
-          <select
-            value={transformOrigin}
-            onChange={(e) => setTransformOrigin(e.target.value)}
-            className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-indigo-500"
-          >
-            <option value="50% 50%">Center</option>
-            <option value="0% 0%">Top Left</option>
-            <option value="100% 0%">Top Right</option>
-            <option value="0% 100%">Bottom Left</option>
-            <option value="100% 100%">Bottom Right</option>
-          </select>
-        </div>
-
-        {/* Repeat Controls */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-          <div>
-            <label className="block text-xs font-medium text-slate-500 mb-1">
-              Repeat
-            </label>
-
             <select
-              value={repeat}
-              onChange={(e) => setRepeat(Number(e.target.value))}
-              className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs"
+              value={ease}
+              onChange={(e) => setEase(e.target.value)}
+              className="w-full bg-white border border-slate-200 rounded-md px-2 py-1 text-[11px] text-slate-800 outline-none"
             >
-              <option value={0}>0 — Once</option>
-              <option value={1}>1 — Twice total</option>
-              <option value={2}>2 — Three times total</option>
-              <option value={-1}>-1 — Infinite</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-slate-500 mb-1">
-              Repeat Delay
-            </label>
-
-            <select
-              value={repeatDelay}
-              onChange={(e) => setRepeatDelay(Number(e.target.value))}
-              className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs"
-            >
-              <option value={0}>0s</option>
-              <option value={0.25}>0.25s</option>
-              <option value={0.5}>0.5s</option>
-              <option value={1}>1s</option>
+              <option value="none">none (linear)</option>
+              <option value="power1.out">power1.out (smooth)</option>
+              <option value="power2.inOut">power2.inOut (standard)</option>
+              <option value="back.out(1.7)">back.out (spring)</option>
+              <option value="bounce.out">bounce.out (bounce)</option>
+              <option value="elastic.out(1, 0.3)">elastic.out (rubber)</option>
             </select>
           </div>
         </div>
 
-        {/* Yoyo */}
-        <label className="flex items-center gap-2 text-xs text-slate-600 mb-4 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={yoyo}
-            onChange={(e) => setYoyo(e.target.checked)}
-            className="accent-indigo-600"
-          />
-          <span>yoyo — reverse after each repeat</span>
-        </label>
-
-        {/* Duration */}
-        <div className="mb-4">
-          <div className="flex justify-between text-xs text-slate-500 mb-1">
-            <span>duration: {duration}s</span>
+        {/* Grid Controls Group B */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {/* Rotation & Scale */}
+          <div className="p-3 bg-slate-50/70 border border-slate-100 rounded-xl space-y-2">
+            <div className="flex justify-between text-[11px] font-semibold text-slate-700">
+              <span>Rotation: {rotation}°</span>
+              <span>Scale: {scale}</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <input
+                type="range"
+                min="0"
+                max="360"
+                value={rotation}
+                onChange={(e) => setRotation(Number(e.target.value))}
+                className="w-full accent-indigo-600"
+              />
+              <input
+                type="range"
+                min="0.5"
+                max="2"
+                step="0.1"
+                value={scale}
+                onChange={(e) => setScale(Number(e.target.value))}
+                className="w-full accent-indigo-600"
+              />
+            </div>
           </div>
 
-          <input
-            type="range"
-            min="0.2"
-            max="3"
-            step="0.1"
-            value={duration}
-            onChange={(e) => setDuration(Number(e.target.value))}
-            className="w-full accent-indigo-600"
-          />
-        </div>
+          {/* Transform Origin & Loop */}
+          <div className="p-3 bg-slate-50/70 border border-slate-100 rounded-xl space-y-2">
+            <div className="flex justify-between text-[11px] font-semibold text-slate-700">
+              <span>Origin & Repeat</span>
+              <label className="flex items-center gap-1 cursor-pointer font-mono text-[10px] text-slate-500">
+                <input
+                  type="checkbox"
+                  checked={yoyo}
+                  onChange={(e) => setYoyo(e.target.checked)}
+                  className="accent-indigo-600"
+                />
+                yoyo
+              </label>
+            </div>
 
-        {/* Ease */}
-        <div>
-          <label className="block text-xs font-medium text-slate-500 mb-1">
-            Ease Function
-          </label>
+            <div className="grid grid-cols-2 gap-1.5">
+              <select
+                value={transformOrigin}
+                onChange={(e) => setTransformOrigin(e.target.value)}
+                className="bg-white border border-slate-200 rounded px-1.5 py-1 text-[11px]"
+              >
+                <option value="50% 50%">Center</option>
+                <option value="0% 0%">Top Left</option>
+                <option value="100% 0%">Top Right</option>
+                <option value="0% 100%">Bottom Left</option>
+                <option value="100% 100%">Bottom Right</option>
+              </select>
 
-          <select
-            value={ease}
-            onChange={(e) => setEase(e.target.value)}
-            className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-indigo-500"
-          >
-            <option value="none">none (linear)</option>
-            <option value="power1.out">power1.out (smooth ease-out)</option>
-            <option value="power2.inOut">power2.inOut (standard curve)</option>
-            <option value="back.out(1.7)">back.out(1.7) (spring overshoot)</option>
-            <option value="bounce.out">bounce.out (physical bounce)</option>
-            <option value="elastic.out(1, 0.3)">elastic.out (rubber band)</option>
-          </select>
+              <select
+                value={repeat}
+                onChange={(e) => setRepeat(Number(e.target.value))}
+                className="bg-white border border-slate-200 rounded px-1.5 py-1 text-[11px]"
+              >
+                <option value={0}>0 — Once</option>
+                <option value={1}>1 — Repeat 1</option>
+                <option value={2}>2 — Repeat 2</option>
+                <option value={-1}>-1 — Infinite</option>
+              </select>
+            </div>
+          </div>
         </div>
+      </div>
+
+      {/* Footer Info Box */}
+      <div className="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+        <p className="text-[11px] text-slate-500 leading-relaxed">
+          <span className="font-semibold text-slate-700 font-mono">GSAP Property Key:</span> <code className="text-indigo-600">x</code> handles hardware GPU transforms; <code className="text-indigo-600">xPercent</code> targets percentage offset.
+        </p>
       </div>
     </div>
   );

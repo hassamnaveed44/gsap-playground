@@ -61,11 +61,11 @@ export function StaggerLab() {
         </div>
 
         {/* Stage */}
-        <div className="min-h-[220px] sm:min-h-[260px] bg-slate-50/80 border border-slate-100 rounded-xl grid grid-cols-3 place-items-center gap-3 p-6">
+        <div className="h-44 bg-slate-50 border border-slate-100 rounded-xl grid grid-cols-3 place-items-center gap-2 p-4">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
             <div
               key={n}
-              className="stagger-pill w-11 h-14 rounded-xl bg-violet-600 text-white font-mono text-xs flex items-center justify-center font-bold shadow-sm"
+              className="stagger-pill w-10 h-10 rounded-xl bg-violet-600 text-white font-mono text-xs flex items-center justify-center font-bold shadow-sm"
             >
               {n}
             </div>

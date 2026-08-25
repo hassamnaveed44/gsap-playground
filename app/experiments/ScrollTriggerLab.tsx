@@ -53,7 +53,7 @@ export function ScrollTriggerLab() {
   return (
     <div
       ref={containerRef}
-      className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm"
+      className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm flex flex-col justify-between h-full w-full"
     >
       <div className="flex items-center justify-between mb-4">
         <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100 font-mono">

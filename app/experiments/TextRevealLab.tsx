@@ -160,7 +160,7 @@ export function TextRevealLab() {
   return (
     <div
       ref={containerRef}
-      className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm"
+      className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm flex flex-col justify-between h-full w-full"
     >
       {/* ================================= */}
       {/* HEADER */}

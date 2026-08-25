@@ -37,7 +37,7 @@ export function CustomCursorLab() {
     <div
       ref={arenaRef}
       onMouseMove={handleMouseMove}
-      className="relative bg-white rounded-2xl border border-slate-200/80 p-8 shadow-sm overflow-hidden select-none cursor-none min-h-[220px]"
+      className="relative bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm overflow-hidden select-none cursor-none min-h-[220px] flex flex-col justify-between h-full w-full"
     >
       {/* Follower Dot */}
       <div className="cursor-follower pointer-events-none absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/80 backdrop-blur-[1px] z-50 transition-colors" />

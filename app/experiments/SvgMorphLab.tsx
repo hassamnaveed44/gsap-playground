@@ -175,7 +175,7 @@ export function SvgMorphLab() {
   return (
     <div
       ref={containerRef}
-      className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm"
+      className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm flex flex-col justify-between h-full w-full"
     >
       {/* ================================= */}
       {/* HEADER */}
@@ -213,10 +213,14 @@ export function SvgMorphLab() {
       {/* SVG STAGE */}
       {/* ================================= */}
 
-      <div className="h-52 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-center p-4 mb-5">
+      {/* ================================= */}
+      {/* SVG STAGE */}
+      {/* ================================= */}
+
+      <div className="h-44 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-center p-4 mb-4">
         <svg
-          width="150"
-          height="150"
+          width="130"
+          height="130"
           viewBox="0 0 100 100"
           className="overflow-visible"
         >
@@ -241,202 +245,106 @@ export function SvgMorphLab() {
       </div>
 
       {/* ================================= */}
-      {/* DASH ARRAY */}
+      {/* CONTROLS GRID */}
       {/* ================================= */}
 
-      <div className="mb-4">
-        <div className="flex justify-between mb-1.5">
-          <label className="text-xs font-semibold text-slate-600">
-            strokeDasharray
-          </label>
+      <div className="space-y-3 mb-4">
+        {/* Dash Array & Dash Offset */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="p-3 bg-slate-50/70 border border-slate-100 rounded-xl">
+            <div className="flex justify-between mb-1">
+              <label className="text-[11px] font-semibold text-slate-700">strokeDasharray</label>
+              <span className="text-[10px] font-mono text-sky-600">{dashArray}</span>
+            </div>
+            <input
+              type="range"
+              min="20"
+              max="500"
+              value={dashArray}
+              onChange={(e) => setDashArray(Number(e.target.value))}
+              className="w-full accent-sky-600"
+            />
+          </div>
 
-          <span className="text-xs font-mono text-sky-600">
-            {dashArray}
-          </span>
+          <div className="p-3 bg-slate-50/70 border border-slate-100 rounded-xl">
+            <div className="flex justify-between mb-1">
+              <label className="text-[11px] font-semibold text-slate-700">strokeDashoffset</label>
+              <span className="text-[10px] font-mono text-sky-600">{dashOffset}</span>
+            </div>
+            <input
+              type="range"
+              min="-300"
+              max="500"
+              value={dashOffset}
+              onChange={(e) => setDashOffset(Number(e.target.value))}
+              className="w-full accent-sky-600"
+            />
+          </div>
         </div>
 
-        <input
-          type="range"
-          min="20"
-          max="500"
-          value={dashArray}
-          onChange={(e) =>
-            setDashArray(Number(e.target.value))
-          }
-          className="w-full accent-sky-600"
-        />
+        {/* Rotation & Transform Origin */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="p-3 bg-slate-50/70 border border-slate-100 rounded-xl">
+            <div className="flex justify-between mb-1">
+              <label className="text-[11px] font-semibold text-slate-700">Rotation</label>
+              <span className="text-[10px] font-mono text-sky-600">{rotation}°</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="360"
+              value={rotation}
+              onChange={(e) => setRotation(Number(e.target.value))}
+              className="w-full accent-sky-600"
+            />
+          </div>
 
-        <p className="text-[11px] text-slate-400 mt-1">
-          Controls the dash / visible path pattern.
+          <div className="p-3 bg-slate-50/70 border border-slate-100 rounded-xl">
+            <label className="block text-[11px] font-semibold text-slate-700 mb-1">transformOrigin</label>
+            <div className="grid grid-cols-3 gap-1">
+              {(["center", "topLeft", "bottomRight"] as const).map((value) => (
+                <button
+                  key={value}
+                  onClick={() => setOrigin(value)}
+                  className={`py-1 rounded text-[10px] font-mono transition-all ${
+                    origin === value
+                      ? "bg-sky-600 text-white"
+                      : "bg-white text-slate-600 border border-slate-200"
+                  }`}
+                >
+                  {value === "center" ? "50%" : value === "topLeft" ? "0%" : "100%"}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Color Presets */}
+        <div>
+          <label className="block text-[11px] font-semibold text-slate-700 mb-1">SVG Theme</label>
+          <div className="grid grid-cols-3 gap-2">
+            {(["blue", "purple", "green"] as const).map((value) => (
+              <button
+                key={value}
+                onClick={() => setColorMode(value)}
+                className={`py-1.5 rounded-lg border text-xs font-mono capitalize transition-all ${
+                  colorMode === value
+                    ? "bg-sky-600 text-white border-sky-600"
+                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                }`}
+              >
+                {value}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Footer Info */}
+      <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
+        <p className="text-[11px] text-slate-500 leading-relaxed">
+          <span className="font-semibold text-slate-700 font-mono">SVG Animation Principle:</span> <code className="text-sky-600">strokeDashoffset</code> creates line-drawing effects by shifting visible segment markers along path geometry.
         </p>
-      </div>
-
-      {/* ================================= */}
-      {/* DASH OFFSET */}
-      {/* ================================= */}
-
-      <div className="mb-4">
-        <div className="flex justify-between mb-1.5">
-          <label className="text-xs font-semibold text-slate-600">
-            strokeDashoffset
-          </label>
-
-          <span className="text-xs font-mono text-sky-600">
-            {dashOffset}
-          </span>
-        </div>
-
-        <input
-          type="range"
-          min="-300"
-          max="500"
-          value={dashOffset}
-          onChange={(e) =>
-            setDashOffset(Number(e.target.value))
-          }
-          className="w-full accent-sky-600"
-        />
-
-        <p className="text-[11px] text-slate-400 mt-1">
-          Controls where the dash pattern starts.
-        </p>
-      </div>
-
-      {/* ================================= */}
-      {/* ROTATION */}
-      {/* ================================= */}
-
-      <div className="mb-4">
-        <div className="flex justify-between mb-1.5">
-          <label className="text-xs font-semibold text-slate-600">
-            Rotation
-          </label>
-
-          <span className="text-xs font-mono text-sky-600">
-            {rotation}°
-          </span>
-        </div>
-
-        <input
-          type="range"
-          min="0"
-          max="360"
-          value={rotation}
-          onChange={(e) =>
-            setRotation(Number(e.target.value))
-          }
-          className="w-full accent-sky-600"
-        />
-      </div>
-
-      {/* ================================= */}
-      {/* TRANSFORM ORIGIN */}
-      {/* ================================= */}
-
-      <div className="mb-4">
-        <label className="block text-xs font-semibold text-slate-600 mb-2">
-          transformOrigin
-        </label>
-
-        <div className="grid grid-cols-3 gap-2">
-          {(
-            ["center", "topLeft", "bottomRight"] as const
-          ).map((value) => (
-            <button
-              key={value}
-              onClick={() => setOrigin(value)}
-              className={`py-2 rounded-lg border text-xs font-mono transition-all ${
-                origin === value
-                  ? "bg-sky-600 text-white border-sky-600"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-              }`}
-            >
-              {value === "center"
-                ? "50% 50%"
-                : value === "topLeft"
-                ? "0% 0%"
-                : "100% 100%"}
-            </button>
-          ))}
-        </div>
-
-        <p className="text-[11px] text-slate-400 mt-1">
-          Controls the pivot point of SVG rotation/scaling.
-        </p>
-      </div>
-
-      {/* ================================= */}
-      {/* COLORS */}
-      {/* ================================= */}
-
-      <div className="mb-4">
-        <label className="block text-xs font-semibold text-slate-600 mb-2">
-          SVG Base Colors
-        </label>
-
-        <div className="grid grid-cols-3 gap-2">
-          {(
-            ["blue", "purple", "green"] as const
-          ).map((value) => (
-            <button
-              key={value}
-              onClick={() => setColorMode(value)}
-              className={`py-2 rounded-lg border text-xs font-mono capitalize transition-all ${
-                colorMode === value
-                  ? "bg-sky-600 text-white border-sky-600"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-              }`}
-            >
-              {value}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* ================================= */}
-      {/* CODE CONCEPTS */}
-      {/* ================================= */}
-
-      <div className="grid grid-cols-2 gap-2">
-        <div className="p-3 bg-slate-50 border border-slate-100 rounded-lg">
-          <p className="font-mono text-[11px] text-sky-600">
-            strokeDasharray
-          </p>
-
-          <p className="text-[11px] text-slate-500 mt-1">
-            Defines the dash pattern of the SVG path.
-          </p>
-        </div>
-
-        <div className="p-3 bg-slate-50 border border-slate-100 rounded-lg">
-          <p className="font-mono text-[11px] text-sky-600">
-            strokeDashoffset
-          </p>
-
-          <p className="text-[11px] text-slate-500 mt-1">
-            Moves the dash pattern along the path.
-          </p>
-        </div>
-
-        <div className="p-3 bg-slate-50 border border-slate-100 rounded-lg">
-          <p className="font-mono text-[11px] text-sky-600">
-            transformOrigin
-          </p>
-
-          <p className="text-[11px] text-slate-500 mt-1">
-            Controls the rotation and scale pivot.
-          </p>
-        </div>
-
-        <div className="p-3 bg-slate-50 border border-slate-100 rounded-lg">
-          <p className="font-mono text-[11px] text-sky-600">
-            fill / stroke
-          </p>
-
-          <p className="text-[11px] text-slate-500 mt-1">
-            GSAP interpolates SVG colors smoothly.
-          </p>
-        </div>
       </div>
     </div>
   );
