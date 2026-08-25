@@ -26,7 +26,7 @@ export function CoreTweensLab() {
 
   const [repeat, setRepeat] = useState<number>(0);
   const [yoyo, setYoyo] = useState<boolean>(false);
-  const [repeatDelay, setRepeatDelay] = useState<number>(0);
+  const repeatDelay = 0;
 
   const { contextSafe } = useGSAP({
     scope: containerRef,

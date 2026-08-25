@@ -1,14 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 export function ImageHoverLab() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const magneticButtonRef = useRef<HTMLButtonElement>(null);
-  const card3dRef = useRef<HTMLDivElement>(null);
-
   const [isRevealed, setIsRevealed] = useState(false);
 
   const { contextSafe } = useGSAP({ scope: containerRef });
@@ -41,11 +38,9 @@ export function ImageHoverLab() {
     }
   });
 
-  // 2. Magnetic Button MouseMove & MouseLeave
-  const handleButtonMouseMove = contextSafe((e: React.MouseEvent<HTMLButtonElement>) => {
-    const btn = magneticButtonRef.current;
-    if (!btn) return;
-
+  // 2. Magnetic Button MouseMove & MouseLeave using event targets
+  const handleButtonMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const btn = e.currentTarget;
     const rect = btn.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
@@ -59,18 +54,20 @@ export function ImageHoverLab() {
       overwrite: "auto",
     });
 
-    gsap.to(".btn-glow", {
-      x: x * 0.6,
-      y: y * 0.6,
-      duration: 0.3,
-      ease: "power2.out",
-      overwrite: "auto",
-    });
-  });
+    const glow = btn.querySelector(".btn-glow");
+    if (glow) {
+      gsap.to(glow, {
+        x: x * 0.6,
+        y: y * 0.6,
+        duration: 0.3,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+    }
+  };
 
-  const handleButtonMouseLeave = contextSafe(() => {
-    const btn = magneticButtonRef.current;
-    if (!btn) return;
+  const handleButtonMouseLeave = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const btn = e.currentTarget;
 
     gsap.to(btn, {
       x: 0,
@@ -81,20 +78,21 @@ export function ImageHoverLab() {
       overwrite: "auto",
     });
 
-    gsap.to(".btn-glow", {
-      x: 0,
-      y: 0,
-      duration: 0.5,
-      ease: "power2.out",
-      overwrite: "auto",
-    });
-  });
+    const glow = btn.querySelector(".btn-glow");
+    if (glow) {
+      gsap.to(glow, {
+        x: 0,
+        y: 0,
+        duration: 0.5,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+    }
+  };
 
-  // 3. 3D Card Perspective Tilt
-  const handleCardMouseMove = contextSafe((e: React.MouseEvent<HTMLDivElement>) => {
-    const card = card3dRef.current;
-    if (!card) return;
-
+  // 3. 3D Card Perspective Tilt using event targets
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const card = e.currentTarget;
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
@@ -112,11 +110,10 @@ export function ImageHoverLab() {
       ease: "power2.out",
       overwrite: "auto",
     });
-  });
+  };
 
-  const handleCardMouseLeave = contextSafe(() => {
-    const card = card3dRef.current;
-    if (!card) return;
+  const handleCardMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    const card = e.currentTarget;
 
     gsap.to(card, {
       rotateX: 0,
@@ -126,7 +123,7 @@ export function ImageHoverLab() {
       ease: "power3.out",
       overwrite: "auto",
     });
-  });
+  };
 
   return (
     <div
@@ -181,7 +178,6 @@ export function ImageHoverLab() {
 
             <div className="relative py-4 flex items-center justify-center w-full">
               <button
-                ref={magneticButtonRef}
                 onMouseMove={handleButtonMouseMove}
                 onMouseLeave={handleButtonMouseLeave}
                 className="relative z-10 px-5 py-2.5 rounded-xl bg-gradient-to-r from-slate-900 to-indigo-950 text-white text-xs font-bold shadow-lg flex items-center gap-2 cursor-pointer transition-shadow hover:shadow-indigo-500/20"
@@ -203,7 +199,6 @@ export function ImageHoverLab() {
           </div>
 
           <div
-            ref={card3dRef}
             onMouseMove={handleCardMouseMove}
             onMouseLeave={handleCardMouseLeave}
             className="p-5 bg-gradient-to-br from-white to-slate-100 border border-slate-200 rounded-xl shadow-sm cursor-pointer transition-shadow hover:shadow-md flex items-center justify-between"
